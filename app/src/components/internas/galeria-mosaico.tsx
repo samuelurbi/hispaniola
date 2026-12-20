@@ -1,6 +1,6 @@
 import { useState, type CSSProperties, type RefObject, useEffect, useRef } from 'react'
 import { medirVideo, observarVisto } from '@/lib/medir-video'
-import { Play, Volume2 } from 'lucide-react'
+import { BadgeCheck, Play, Volume2 } from 'lucide-react'
 import { GaleriaLightbox } from '@/components/tour/galeria-lightbox'
 import { useOrigenExpansion } from '@/lib/use-expansion-flip'
 import { SliderComida } from '@/components/internas/slider-comida'
@@ -420,6 +420,13 @@ export function GaleriaMosaico({
           {rejilla}
         </div>
       )}
+
+      {/* [2026-12-19, Sr. Fernando en Gerencia] Debajo de la galería, que se lea
+          que las fotos son reales y de la zona donde se hace el tour. */}
+      <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-navy/75 sm:text-sm">
+        <BadgeCheck aria-hidden="true" className="size-4 shrink-0" />
+        {t('100% authentic images captured in the area where we operate our tours.')}
+      </p>
 
       {lightbox !== null ? (
         <GaleriaLightbox

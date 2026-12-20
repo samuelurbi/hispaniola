@@ -452,6 +452,11 @@ export function GaleriaFod({ fiesta }: { fiesta: FiestaOnDeck }) {
           </figure>
         ))}
       </div>
+      {/* [2026-12-19, Sr. Fernando en Gerencia] La misma línea que debajo de
+          las galerías de los tours y los eventos. */}
+      <p className="mt-3 text-sm font-medium">
+        {t('100% authentic images captured in the area where we operate our tours.')}
+      </p>
     </Seccion>
   )
 }

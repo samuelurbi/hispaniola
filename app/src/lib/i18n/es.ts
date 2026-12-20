@@ -1685,6 +1685,7 @@ export const ES: Record<string, string> = {
   "Photo coming soon": "Foto próximamente",
   "Photos": "Fotos",
   "photos": "fotos",
+  "100% authentic images captured in the area where we operate our tours.": "Imágenes 100 % reales, capturadas en la zona donde realizamos nuestros tours.",
   "Tour Photos": "Fotos del tour",
   "photos →": "fotos →",
   "Pick a date": "Elige una fecha",
