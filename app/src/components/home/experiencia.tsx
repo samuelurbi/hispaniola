@@ -94,7 +94,7 @@ export function Experiencia() {
   const sectionRef = useRef<HTMLElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
 
-  // [2026-09-01] Son 8,9 MB y minuto y medio, MUY por debajo del pliegue: una
+  // [2026-09-01] Era un vídeo de minuto y medio, MUY por debajo del pliegue: una
   // prueba de velocidad nunca llega hasta aquí, solo pagaba la descarga. Ahora
   // el vídeo entra cuando asoma por la pantalla.
   useVideoDiferido(videoRef, EXPERIENCIA_VIDEO.src)
@@ -158,6 +158,7 @@ export function Experiencia() {
                 crecería con el vídeo; el porqué, en componentes.css. */}
             <BotonSonido
               videoRef={videoRef}
+              conEtiqueta
               className="exp-video-controles absolute bottom-4 right-4 z-10"
             />
           </figure>

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type RefObject } from 'react'
-import { Volume2, VolumeX } from 'lucide-react'
+import { Play, Volume2, VolumeX } from 'lucide-react'
 import { t } from '@/lib/i18n'
 
 // Botón de sonido para los vídeos que se auto-reproducen en silencio
@@ -24,9 +24,13 @@ import { t } from '@/lib/i18n'
 type Props = {
   videoRef: RefObject<HTMLVideoElement | null>
   className?: string
+  // [2026-12-19, Sr. Fernando en Gerencia] Mientras está en silencio, en vez del
+  // circulito sale la pastilla «Watch with sound» (como en el Agents Hub).
+  // Al activar el sonido vuelve al circulito, para poder silenciarlo otra vez.
+  conEtiqueta?: boolean
 }
 
-export function BotonSonido({ videoRef, className = '' }: Props) {
+export function BotonSonido({ videoRef, className = '', conEtiqueta = false }: Props) {
   // Arranca en `true` porque estos vídeos nacen `muted` (es lo único que
   // permite el autoplay), pero no se da por sentado: el efecto de abajo lo
   // sincroniza contra el elemento real en cuanto monta.
@@ -54,6 +58,20 @@ export function BotonSonido({ videoRef, className = '' }: Props) {
     // navegadores lo pausan al salir de vista y no lo reanudan solos.
     if (!video.muted && video.paused) void video.play().catch(() => {})
   }, [videoRef])
+
+  if (conEtiqueta && silenciado) {
+    return (
+      <button
+        type="button"
+        onClick={alternar}
+        className={`inline-flex items-center gap-2 rounded-full bg-coral px-5 py-2.5 text-sm font-bold text-white shadow-lg transition-colors hover:bg-coral-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${className}`}
+        aria-label={t('Turn on sound')}
+      >
+        <Play className="size-3.5 fill-current" aria-hidden="true" />
+        {t('Watch with sound')}
+      </button>
+    )
+  }
 
   return (
     <button
