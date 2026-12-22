@@ -94,7 +94,7 @@ export function Experiencia() {
   const sectionRef = useRef<HTMLElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
 
-  // [2026-09-01] Son 8,9 MB y minuto y medio, MUY por debajo del pliegue: una
+  // [2026-09-01] Era un vídeo de minuto y medio, MUY por debajo del pliegue: una
   // prueba de velocidad nunca llega hasta aquí, solo pagaba la descarga. Ahora
   // el vídeo entra cuando asoma por la pantalla.
   useVideoDiferido(videoRef, EXPERIENCIA_VIDEO.src)
@@ -156,9 +156,12 @@ export function Experiencia() {
                 todo el recorrido pineado, que lo mueve y lo escala.
                 .exp-video-controles deshace esa escala — si no, el botón
                 crecería con el vídeo; el porqué, en componentes.css. */}
+            {/* [2026-12-21, Sr. Fernando] Pastilla «Watch with sound» arriba a la
+                derecha: abajo están los subtítulos y rótulos del propio vídeo. */}
             <BotonSonido
               videoRef={videoRef}
-              className="exp-video-controles absolute bottom-4 right-4 z-10"
+              conEtiqueta
+              className="exp-video-controles absolute right-3 top-3 z-10 sm:right-4 sm:top-4"
             />
           </figure>
         </div>
