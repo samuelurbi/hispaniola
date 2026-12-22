@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useVideoDiferido } from '@/lib/use-video-diferido'
+import { VIDEO_HERO, srcVideoHero } from '@/lib/video-hero'
 import { ArrowRight } from 'lucide-react'
 import { Boton } from '@/components/ui/boton'
 import { InsigniaConfianza } from '@/components/ui/insignia-confianza'
@@ -31,7 +32,9 @@ export function Hero() {
   // ve el `poster`, que pesa 48 KB. Ver lib/use-video-diferido.ts.
   // [2026-12-01] En móvil (<768 px) o con «ahorro de datos», el poster se
   // queda hasta la primera interacción: 2,5 MB menos para quien solo mira.
-  useVideoDiferido(videoRef, '/video/hero.mp4', 'tras-carga')
+  // [2026-12-21, Marketing 19/12] Vídeo de fondo nuevo, con corte móvil
+  // vertical aparte. Pesos y porqué de los nombres en lib/video-hero.ts.
+  useVideoDiferido(videoRef, srcVideoHero(), 'tras-carga')
   // [dev-mode] ?dev-hero=poster congela el video en el poster — es el frame
   // que viaja a Figma (a Figma no va video, va el poster). Ver dev-registry.ts
   const [forzarPoster, setForzarPoster] = useState(false)
@@ -155,7 +158,7 @@ export function Hero() {
                 con prioridad alta sí se apunta al pintarse, y la que monta
                 React después, del mismo tamaño, ya no cuenta como nueva. */}
             <img
-              src="/fotos/hero-video-poster.webp"
+              src={VIDEO_HERO.poster}
               alt=""
               aria-hidden="true"
               width={1600}
@@ -271,37 +274,45 @@ export function Hero() {
                     español reconstruye la frase en su propio orden, con
                     "en catamarán" como el par subrayado — más natural que
                     forzar "Caribbean"/"Catamaran" a la fuerza. */}
+                {/* [2026-12-18, Gerencia (Sr. Fernando), «Semana 2 SEO»] El H1
+                    pasa a llevar la búsqueda principal al principio: «Catamaran
+                    Tours in Punta Cana». El eslogan aprobado el 06/08 NO se
+                    pierde: baja a subtítulo (un <p>, no otro H1 — la portada
+                    tiene que tener un solo H1). La ola de subrayado se queda en
+                    las 2 palabras clave («Catamaran Tours» / «en catamarán»). */}
                 <h1 className="text-balance font-display text-hero-movil font-semibold text-white sm:text-hero">
                   {idiomaUI() === 'es' ? (
                     <>
-                      {t('Redefine your Caribbean experience')}{' '}
+                      {t('Tours')}{' '}
                       <span className="titulo-subrayado">
                         <span className="titulo-palabra" style={{ '--i': 0 } as CSSProperties}>
-                          {t('aboard a')}
+                          en
                         </span>{' '}
                         <span className="titulo-palabra" style={{ '--i': 1 } as CSSProperties}>
-                          {t('catamaran')}.
+                          {t('catamaran')}
                         </span>
                         <span className="titulo-ola" aria-hidden="true" />
                       </span>{' '}
-                      {t('Much more than a tour!')}
+                      {t('in Punta Cana, run by the crew that owns the boats')}
                     </>
                   ) : (
                     <>
-                      {t('Redefining the')}{' '}
                       <span className="titulo-subrayado">
                         <span className="titulo-palabra" style={{ '--i': 0 } as CSSProperties}>
-                          {t('Caribbean')}
+                          {t('Catamaran')}
                         </span>{' '}
                         <span className="titulo-palabra" style={{ '--i': 1 } as CSSProperties}>
-                          {t('Catamaran')}
+                          {t('Tours')}
                         </span>
                         <span className="titulo-ola" aria-hidden="true" />
                       </span>{' '}
-                      {t('Experience. More than just a tour!')}
+                      {t('in Punta Cana, run by the crew that owns the boats')}
                     </>
                   )}
                 </h1>
+                <p className="mx-auto mt-4 max-w-3xl font-display text-lead font-semibold text-white">
+                  {t('Redefining the Caribbean catamaran experience. More than just a tour.')}
+                </p>
                 {/* [v3] Esta lead NO viene en el documento del cliente (el
                     párrafo largo que él aprueba para la pág. 1 es el de la
                     sección Experiencia, ya portado en data/home.ts) — así que
@@ -310,7 +321,7 @@ export function Hero() {
                     la v3 fija 2010 y el teaser de equipo ya lo dice; que dos
                     piezas de la misma home se contradigan es peor que el dato
                     pendiente de confirmar (índice de planes, petición 8). */}
-                <p className="mx-auto mt-4 max-w-xl text-lead text-white/90">
+                <p className="mx-auto mt-2 max-w-xl text-lead text-white/90">
                   {t('Snorkeling over a real coral nursery, a floating kitchen with the menu of your choice, and boats at half capacity. Since 2010.')}
                 </p>
 

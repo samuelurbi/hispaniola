@@ -1,6 +1,6 @@
 import { useState, type CSSProperties, type RefObject, useEffect, useRef } from 'react'
 import { medirVideo, observarVisto } from '@/lib/medir-video'
-import { Play, Volume2 } from 'lucide-react'
+import { BadgeCheck, Play, Volume2 } from 'lucide-react'
 import { GaleriaLightbox } from '@/components/tour/galeria-lightbox'
 import { useOrigenExpansion } from '@/lib/use-expansion-flip'
 import { SliderComida } from '@/components/internas/slider-comida'
@@ -58,6 +58,20 @@ import { atributosFoto, tituloVideo } from '@/data/fotos-seo'
 // de fotos del menú»). No es una tira a ancho completo: es la misma celda, con
 // el mismo tamaño y estética, pero pasando en bucle todos los platos del menú
 // de ese tour/evento, con flechas al hover. Ver slider-comida.tsx.
+// Pone en semibold el arranque de la frase («100% real images» / «Imágenes 100%
+// reales»), que es lo que tiene que leerse de un vistazo. Si la traducción
+// cambiara y no casara, se devuelve el texto tal cual.
+function destacaFotosReales(texto: string) {
+  const m = texto.match(/^(100% real images|Imágenes 100% reales)(.*)$/)
+  if (!m) return texto
+  return (
+    <>
+      <strong className="font-semibold">{m[1]}</strong>
+      {m[2]}
+    </>
+  )
+}
+
 export function GaleriaMosaico({
   fotos,
   etiqueta,
@@ -420,6 +434,24 @@ export function GaleriaMosaico({
           {rejilla}
         </div>
       )}
+
+      {/* [2026-12-19, Sr. Fernando en Gerencia] Debajo de la galería, que se lea
+          que las fotos son reales y de la zona donde se hace el tour.
+          [2026-12-22, Samuel: «demasiado discreto, que sea bastante más
+          llamativo»] Pasa de línea gris a PÍLDORA de confianza: fondo blanco
+          con borde y sombra, 14-15 px, y «100% real images» en semibold. Blanco
+          opaco a propósito: es la única forma de que contraste igual sobre el
+          agua turquesa (escritorio, styles/marino.css) y sobre las tarjetas
+          blancas (móvil). Como `rounded-full` es «tarjeta» para marino.css, no
+          se vuelve transparente, y `.bg-white` ya le devuelve el navy.
+          [2026-12-22, Samuel] A TODO EL ANCHO de la columna (w-full), de borde a
+          borde con el mosaico y las tarjetas de debajo, contenido centrado.
+          El texto sigue siendo UNA sola cadena traducida; solo se envuelve su
+          arranque en <strong> (ver `destacaFotosReales`). */}
+      <p className="mt-3 flex w-full items-center justify-center gap-2 rounded-full border border-navy/10 bg-white px-4 py-2 text-center text-sm font-medium leading-snug text-navy shadow-md sm:mt-4 sm:text-[15px]">
+        <BadgeCheck aria-hidden="true" className="size-5 shrink-0 text-coral" />
+        <span>{destacaFotosReales(t('100% real images captured in our tour area.'))}</span>
+      </p>
 
       {lightbox !== null ? (
         <GaleriaLightbox
