@@ -27,10 +27,13 @@
 // video de Caribbean Escape y el primero de Coral Quest… como no son reels,
 // ahora se ven demasiado pequeños; a ver si hay forma de ponerlos más
 // grandes»] Ocupa dos columnas de la fila y se abre en horizontal.
+import { videoV } from '@/data/videos-version'
+
 export type ReelProducto = { src: string; poster: string; cartel?: string; apaisado?: boolean }
 
 const reel = (nombre: string): ReelProducto => ({
-  src: `/video/reels-producto/${nombre}.mp4`,
+  // Con `?v=N` si Marketing lo reemplazó con el mismo nombre (data/videos-version.ts).
+  src: videoV(`/video/reels-producto/${nombre}.mp4`),
   cartel: `/video/reels-producto/${nombre}-cartel.mp4`,
   poster: `/video/reels-producto/${nombre}-poster.jpg`,
 })
@@ -49,17 +52,17 @@ const CORAL_QUEST_ACTUAL: ReelProducto = {
   poster: '/video/tours/coral-quest-cartel.jpg',
 }
 const BOTES_PRIVADOS_ACTUAL: ReelProducto = {
-  src: '/video/private-boats.mp4',
+  src: videoV('/video/private-boats.mp4'),
   cartel: '/video/private-boats-cartel.mp4',
   poster: '/video/private-boats-poster.jpg',
 }
 const PARTY_BOAT_ACTUAL: ReelProducto = {
-  src: '/video/eventos/party-boat-galeria.mp4',
+  src: videoV('/video/eventos/party-boat-galeria.mp4'),
   cartel: '/video/eventos/party-boat-cartel.mp4',
   poster: '/video/eventos/party-boat-cartel.jpg',
 }
 const BODA_ACTUAL: ReelProducto = {
-  src: '/video/eventos/weddings-reel.mp4',
+  src: videoV('/video/eventos/weddings-reel.mp4'),
   cartel: '/video/eventos/weddings-reel-cartel.mp4',
   poster: '/video/eventos/weddings-reel-poster.jpg',
 }
